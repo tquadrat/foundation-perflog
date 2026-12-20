@@ -32,6 +32,7 @@ import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSect
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD;
 import static org.tquadrat.foundation.util.SystemUtils.getRandom;
 import static org.tquadrat.foundation.util.SystemUtils.repose;
+import static org.tquadrat.foundation.value.Time.Unit.SECOND;
 
 import javax.management.InstanceNotFoundException;
 import java.io.IOException;
@@ -46,16 +47,15 @@ import org.tquadrat.foundation.exception.UnlikelyExceptionError;
 import org.tquadrat.foundation.perflog.client.PerfLogClientSupport;
 import org.tquadrat.foundation.util.stringconverter.IntegerStringConverter;
 import org.tquadrat.foundation.value.Time;
-import org.tquadrat.foundation.value.TimeValue;
 
 /**
  *  <p>{@summary A test bed for the Foundation Performance Logging and
  *  Monitoring.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Application.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: Application.java 1351 2026-12-19 08:34:55Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: Application.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Application.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @PlaygroundClass
 public final class Application
 {
@@ -103,7 +103,7 @@ public final class Application
             final Collection<PerformanceSection> performanceSections = new ArrayList<>();
             performanceSections.add( new PerformanceSection( "PS1", "Test Section 1", null, null, SEND_REPORT_FOR_ABORT ) );
             performanceSections.add( new PerformanceSection( "PS2", "Inactive Section 2", 100L, 1000L, IGNORED, SEND_REPORT_FOR_ABORT ) );
-            performanceSections.add( new PerformanceSection( thresholdSectionName, "Threshold only Section 3", new TimeValue( Time.SECOND,30 ), null, SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD ) );
+            performanceSections.add( new PerformanceSection( thresholdSectionName, "Threshold only Section 3", new Time( SECOND,30 ), null, SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD ) );
             perfLogManager.loadPerformanceSectionDefinitions( performanceSections );
 
             for( final var ps : performanceSections )

@@ -22,19 +22,18 @@ import org.tquadrat.foundation.lang.AutoLock;
 import org.tquadrat.foundation.perflog.PerformanceSection;
 import org.tquadrat.foundation.perflog.PerformanceSectionName;
 import org.tquadrat.foundation.value.Time;
-import org.tquadrat.foundation.value.TimeValue;
 
 /**
  *  <p>{@summary Instances of this class holds the execution status for a
  *  &quot;Performance Section&quot;.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceSectionInfo.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: PerformanceSectionInfo.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceSectionInfo.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceSectionInfo.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public class PerformanceSectionInfo
 {
@@ -400,7 +399,7 @@ public class PerformanceSectionInfo
      *      {@link OptionalLong}
      *      that holds the threshold in milliseconds.
      */
-    public final Optional<TimeValue> getThreshold() { return m_PerformanceSection.getThreshold(); }
+    public final Optional<Time> getThreshold() { return m_PerformanceSection.getThreshold(); }
 
     /**
      *  Returns the timeout for this performance section.
@@ -409,7 +408,7 @@ public class PerformanceSectionInfo
      *      {@link OptionalLong}
      *      that holds the timeout in milliseconds.
      */
-    public final Optional<TimeValue> getTimeout() { return m_PerformanceSection.getTimeout(); }
+    public final Optional<Time> getTimeout() { return m_PerformanceSection.getTimeout(); }
 
     /**
      * {@inheritDoc}
@@ -443,7 +442,7 @@ public class PerformanceSectionInfo
     public final boolean isAverageAboveThreshold()
     {
         final var averageTime = getAverageExecutionTime();
-        final var threshold = getThreshold().map( v -> v.convert( Time.MILLISECOND ).longValue() );
+        final var threshold = getThreshold().map( v -> v.convert( Time.Unit.MILLISECOND ).longValue() );
 
         final var retValue = averageTime.isPresent() && threshold.isPresent() && averageTime.getAsLong() > threshold.get().longValue();
 
@@ -478,7 +477,7 @@ public class PerformanceSectionInfo
 
             tracker.getElapsedTime().ifPresent( v ->
             {
-                m_CumulatedExecutionTime += v.convert( Time.MILLISECOND ).longValue();
+                m_CumulatedExecutionTime += v.convert( Time.Unit.MILLISECOND ).longValue();
                 ++m_NumberOfCompletedRuns;
 
                 if( tracker.isThresholdExceeded() ) ++m_NumberOfRunsThatExceededThreshold;

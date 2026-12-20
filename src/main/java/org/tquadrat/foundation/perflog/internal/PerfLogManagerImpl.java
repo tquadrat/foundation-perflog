@@ -24,7 +24,7 @@ import static javax.management.JMX.newMBeanProxy;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.tquadrat.foundation.lang.Objects.nonNull;
 import static org.tquadrat.foundation.lang.Objects.requireNonNullArgument;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import javax.management.InstanceAlreadyExistsException;
 import javax.management.MBeanRegistrationException;
@@ -49,18 +49,19 @@ import org.tquadrat.foundation.perflog.PerfLogManager;
 import org.tquadrat.foundation.perflog.PerformanceSection;
 import org.tquadrat.foundation.perflog.PerformanceSectionName;
 import org.tquadrat.foundation.perflog.PerformanceTracker;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  <p>{@summary The implementation for the interface
  *  {@link org.tquadrat.foundation.perflog.PerfLogManager}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerfLogManagerImpl.java 1297 2026-11-07 17:15:43Z tquadrat $
+ *  @version $Id: PerfLogManagerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerfLogManagerImpl.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerfLogManagerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public final class PerfLogManagerImpl implements PerfLogManager
 {
@@ -74,7 +75,7 @@ public final class PerfLogManagerImpl implements PerfLogManager
      *  in case that was not properly closed.}</p>
      *
      *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: PerfLogManagerImpl.java 1297 2026-11-07 17:15:43Z tquadrat $
+     *  @version $Id: PerfLogManagerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
      *  @since 0.25.0
      *
      *  @param  scheduledExecutorService    The reference to the
@@ -84,7 +85,7 @@ public final class PerfLogManagerImpl implements PerfLogManager
      *  @UMLGraph.link
      */
     @SuppressWarnings( "NewClassNamingConvention" )
-    @ClassVersion( sourceVersion = "$Id: PerfLogManagerImpl.java 1297 2026-11-07 17:15:43Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: PerfLogManagerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
     @API( status = INTERNAL, since = "0.25.0" )
     private record Janitor( ScheduledExecutorService scheduledExecutorService ) implements Runnable
     {
@@ -158,7 +159,7 @@ public final class PerfLogManagerImpl implements PerfLogManager
      *  that is used by
      *  {@link #registerTimeoutMonitor(PerformanceTrackerImpl)}
      *  to calculate the timeout waiting period from the given
-     *  {@link org.tquadrat.foundation.value.TimeValue}.
+     *  {@link Time}.
      */
     private static final MathContext MATH_CONTEXT = new MathContext( 32, CEILING );
 

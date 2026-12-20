@@ -6,7 +6,7 @@
      xmlns:xlink="http://www.w3.org/1999/xlink"
      version='1.1'
      baseProfile='full'
-     width='1800.000'
+     width='1740.000'
      height='792.000'>
     <defs>
         <style><![CDATA[
@@ -119,7 +119,7 @@
         <clipPath id='ID000001'>
             <rect class='focusClass'
                   height='370.000'
-                  width='1750.000'
+                  width='1690.000'
                   x='0.000'
                   y='0.000'/>
         </clipPath>
@@ -129,19 +129,19 @@
                    clip-path='url(#ID000001)'>
                     <rect x='0.000'
                           y='0.000'
-                          width='1750.000'
+                          width='1690.000'
                           height='370.000'
                           class='focusClass'/>
                     <line x1='0.000'
                           y1='17.000'
-                          x2='1750.000'
+                          x2='1690.000'
                           y2='17.000'
                           class='separator'/>
-                    <text x='821.000'
+                    <text x='791.000'
                           y='13.000'>PerformanceSection</text>
                     <line x1='0.000'
                           y1='122.000'
-                          x2='1750.000'
+                          x2='1690.000'
                           y2='122.000'
                           class='separator'/>
                     <text y='30.000'
@@ -153,14 +153,14 @@
                           class='final'>- m_Name:org.tquadrat.foundation.perflog.PerformanceSectionName</text>
                     <text y='85.000'
                           class='final'>- m_ReadGuard:org.tquadrat.foundation.lang.AutoLock</text>
-                    <text y='96.000'>- m_Threshold:org.tquadrat.foundation.value.TimeValue</text>
-                    <text y='107.000'>- m_Timeout:org.tquadrat.foundation.value.TimeValue</text>
+                    <text y='96.000'>- m_Threshold:org.tquadrat.foundation.value.Time</text>
+                    <text y='107.000'>- m_Timeout:org.tquadrat.foundation.value.Time</text>
                     <text y='118.000'
                           class='final'>- m_WriteGuard:org.tquadrat.foundation.lang.AutoLock</text>
                     <text x='5.000'
                           y='135.000'>+ PerformanceSection(name:java.lang.String,description:java.lang.String,threshold:java.lang.Long,timeout:java.lang.Long,flags:org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags&#x2026;)</text>
                     <text x='5.000'
-                          y='146.000'>+ PerformanceSection(name:org.tquadrat.foundation.perflog.PerformanceSectionName,description:java.lang.String,threshold:org.tquadrat.foundation.value.TimeValue,timeout:org.tquadrat.foundation.value.TimeValue,flags:org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags&#x2026;)</text>
+                          y='146.000'>+ PerformanceSection(name:org.tquadrat.foundation.perflog.PerformanceSectionName,description:java.lang.String,threshold:org.tquadrat.foundation.value.Time,timeout:org.tquadrat.foundation.value.Time,flags:org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags&#x2026;)</text>
                     <text x='5.000'
                           y='157.000'>+ equals(o:java.lang.Object):boolean</text>
                     <text x='5.000'
@@ -168,9 +168,9 @@
                     <text x='5.000'
                           y='179.000'>+ getName():org.tquadrat.foundation.perflog.PerformanceSectionName</text>
                     <text x='5.000'
-                          y='190.000'>+ getThreshold():java.util.Optional&lt;org.tquadrat.foundation.value.TimeValue&gt;</text>
+                          y='190.000'>+ getThreshold():java.util.Optional&lt;org.tquadrat.foundation.value.Time&gt;</text>
                     <text x='5.000'
-                          y='201.000'>+ getTimeout():java.util.Optional&lt;org.tquadrat.foundation.value.TimeValue&gt;</text>
+                          y='201.000'>+ getTimeout():java.util.Optional&lt;org.tquadrat.foundation.value.Time&gt;</text>
                     <text x='5.000'
                           y='212.000'>+ hashCode():int</text>
                     <text x='5.000'
@@ -186,9 +186,9 @@
                     <text x='5.000'
                           y='278.000'>+ setSendReportOnlyForExceededThresholdFlag(flag:boolean):void</text>
                     <text x='5.000'
-                          y='289.000'>+ setThreshold(value:org.tquadrat.foundation.value.TimeValue):void</text>
+                          y='289.000'>+ setThreshold(value:org.tquadrat.foundation.value.Time):void</text>
                     <text x='5.000'
-                          y='300.000'>+ setTimeout(value:org.tquadrat.foundation.value.TimeValue):void</text>
+                          y='300.000'>+ setTimeout(value:org.tquadrat.foundation.value.Time):void</text>
                     <text x='5.000'
                           y='311.000'>+ switchOffThreshold():void</text>
                     <text x='5.000'
@@ -196,12 +196,12 @@
                     <text x='5.000'
                           y='333.000'>+ toString():java.lang.String</text>
                     <text x='5.000'
-                          y='344.000'>- validateThreshold(value:org.tquadrat.foundation.value.TimeValue):org.tquadrat.foundation.value.TimeValue</text>
+                          y='344.000'>- validateThreshold(value:org.tquadrat.foundation.value.Time):org.tquadrat.foundation.value.Time</text>
                     <text x='5.000'
                           y='355.000'
-                          class='static'>- validateThresholdAndTimeout(retValue:org.tquadrat.foundation.value.TimeValue,threshold:org.tquadrat.foundation.value.TimeValue,timeout:org.tquadrat.foundation.value.TimeValue):org.tquadrat.foundation.value.TimeValue</text>
+                          class='static'>- validateThresholdAndTimeout(retValue:org.tquadrat.foundation.value.Time,threshold:org.tquadrat.foundation.value.Time,timeout:org.tquadrat.foundation.value.Time):org.tquadrat.foundation.value.Time</text>
                     <text x='5.000'
-                          y='366.000'>- validateTimeout(value:org.tquadrat.foundation.value.TimeValue):org.tquadrat.foundation.value.TimeValue</text>
+                          y='366.000'>- validateTimeout(value:org.tquadrat.foundation.value.Time):org.tquadrat.foundation.value.Time</text>
                 </g>
             </g>
         </symbol>
@@ -263,9 +263,9 @@
         </symbol>
     </defs>
     <path class='inheritance'
-          d='M900.000,297.000 L900.000,197.000'
+          d='M870.000,297.000 L870.000,197.000'
           marker-end='url(#inheritance)'/>
-    <use x='778.000'
+    <use x='748.000'
          y='25.000'
          xlink:href='#java.lang.Object'/>
     <use x='25.000'

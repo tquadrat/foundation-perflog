@@ -48,7 +48,7 @@ import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.JSONField_Thr
 import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.JSONField_TimedOutRuns;
 import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.NOTIFICATION_Type;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmptyOrBlank;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import javax.management.Descriptor;
 import javax.management.ImmutableDescriptor;
@@ -101,12 +101,12 @@ import org.tquadrat.foundation.perflog.PerformanceSectionName;
  *  {@link PerfLogMBean}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerfLogMBeanImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: PerfLogMBeanImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerfLogMBeanImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerfLogMBeanImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public class PerfLogMBeanImpl extends StandardMBean implements PerfLogMBean
 {
@@ -387,6 +387,7 @@ public class PerfLogMBeanImpl extends StandardMBean implements PerfLogMBean
         {
             try
             {
+                @SuppressWarnings( "LocalVariableNamingConvention" )
                 final var performanceSectionName = createPerformanceSectionName( name );
                 final var performanceSection = getPerformanceSection( performanceSectionName );
                 if( performanceSection.isPresent() )
@@ -434,6 +435,7 @@ public class PerfLogMBeanImpl extends StandardMBean implements PerfLogMBean
         {
             try
             {
+                @SuppressWarnings( "LocalVariableNamingConvention" )
                 final var performanceSectionName = createPerformanceSectionName( name );
                 final var performanceSection = getPerformanceSection( performanceSectionName );
                 if( performanceSection.isPresent() )
@@ -702,7 +704,9 @@ public class PerfLogMBeanImpl extends StandardMBean implements PerfLogMBean
         {
             try
             {
+                @SuppressWarnings( "LocalVariableNamingConvention" )
                 final var performanceSectionName = createPerformanceSectionName( name );
+                @SuppressWarnings( "LocalVariableNamingConvention" )
                 final var performanceSectionInfo = m_PerfRegistryReadGuard.execute( () -> m_PerfSectionRegistry.get( performanceSectionName ) );
                 if( performanceSectionInfo.isPresent() )
                 {

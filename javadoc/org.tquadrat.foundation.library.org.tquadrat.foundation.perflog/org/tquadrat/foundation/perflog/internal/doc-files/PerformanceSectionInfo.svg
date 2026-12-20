@@ -186,9 +186,9 @@
                     <text x='5.000'
                           y='289.000'>+ getPerformanceSection():org.tquadrat.foundation.perflog.PerformanceSection</text>
                     <text x='5.000'
-                          y='300.000'>+ getThreshold():java.util.Optional&lt;org.tquadrat.foundation.value.TimeValue&gt;</text>
+                          y='300.000'>+ getThreshold():java.util.Optional&lt;org.tquadrat.foundation.value.Time&gt;</text>
                     <text x='5.000'
-                          y='311.000'>+ getTimeout():java.util.Optional&lt;org.tquadrat.foundation.value.TimeValue&gt;</text>
+                          y='311.000'>+ getTimeout():java.util.Optional&lt;org.tquadrat.foundation.value.Time&gt;</text>
                     <text x='5.000'
                           y='322.000'>+ hashCode():int</text>
                     <text x='5.000'

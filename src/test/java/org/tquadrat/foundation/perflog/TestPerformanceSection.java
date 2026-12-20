@@ -35,7 +35,7 @@ import static org.tquadrat.foundation.perflog.PerfLogUtils.createPerformanceSect
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.IGNORED;
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.SEND_REPORT_FOR_ABORT;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmpty;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -49,16 +49,16 @@ import org.tquadrat.foundation.exception.NullArgumentException;
 import org.tquadrat.foundation.exception.UnlikelyExceptionError;
 import org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags;
 import org.tquadrat.foundation.testutil.TestBaseClass;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  Some tests for the class
  *  {@link PerformanceSection}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $
+ *  @version $Id: TestPerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.TestPerformanceSection" )
 public class TestPerformanceSection extends TestBaseClass
 {
@@ -67,7 +67,7 @@ public class TestPerformanceSection extends TestBaseClass
         \*------------------------*/
     /**
      *  The method reference to
-     *  {@link PerformanceSection#validateThresholdAndTimeout(TimeValue,TimeValue,TimeValue)}.
+     *  {@link PerformanceSection#validateThresholdAndTimeout(Time, Time, Time)}.
      */
     private static final Method m_ValidateThresholdAndTimeoutMethod;
 
@@ -76,7 +76,7 @@ public class TestPerformanceSection extends TestBaseClass
         try
         {
             final var candidateClass = PerformanceSection.class;
-            m_ValidateThresholdAndTimeoutMethod = candidateClass.getDeclaredMethod( "validateThresholdAndTimeout", TimeValue.class, TimeValue.class, TimeValue.class );
+            m_ValidateThresholdAndTimeoutMethod = candidateClass.getDeclaredMethod( "validateThresholdAndTimeout", Time.class, Time.class, Time.class );
             m_ValidateThresholdAndTimeoutMethod.setAccessible( true );
         }
         catch( final NoSuchMethodException e )
@@ -103,9 +103,9 @@ public class TestPerformanceSection extends TestBaseClass
         final var name = createPerformanceSectionName( nameString );
         final var description = "Description";
         final var thresholdValue = Long.valueOf( 5 );
-        final var threshold = new TimeValue( MILLISECOND, thresholdValue );
+        final var threshold = new Time( MILLISECOND, thresholdValue );
         final var timeoutValue = Long.valueOf( 10 );
-        final var timeout = new TimeValue( MILLISECOND, timeoutValue );
+        final var timeout = new Time( MILLISECOND, timeoutValue );
         final var flags = new PerformanceSectionFlags[] {IGNORED, SEND_REPORT_FOR_ABORT};
 
         assertThrows( NullArgumentException.class, () -> new PerformanceSection( null, description, threshold, timeout, flags ) );
@@ -120,19 +120,19 @@ public class TestPerformanceSection extends TestBaseClass
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, 200L, timeoutValue, flags ) );
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, -200L, timeoutValue, flags ) );
 
-        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, new TimeValue( MILLISECOND, ZERO ), timeout, flags ) );
-        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, new TimeValue( MILLISECOND, 200 ), timeout, flags ) );
+        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, new Time( MILLISECOND, ZERO ), timeout, flags ) );
+        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, new Time( MILLISECOND, 200 ), timeout, flags ) );
 
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, null, 0L, flags ) );
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, null, -200L, flags ) );
 
-        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, null, new TimeValue( MILLISECOND, ZERO ), flags ) );
+        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, null, new Time( MILLISECOND, ZERO ), flags ) );
 
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, thresholdValue, 0L, flags ) );
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, thresholdValue, -200L, flags ) );
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( nameString, description, thresholdValue, thresholdValue, flags ) );
 
-        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, threshold, new TimeValue( MILLISECOND, ZERO ), flags ) );
+        assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, threshold, new Time( MILLISECOND, ZERO ), flags ) );
         assertThrows( IllegalArgumentException.class, () -> new PerformanceSection( name, description, threshold, threshold, flags ) );
 
         assertThrows( NullArgumentException.class, () -> new PerformanceSection( nameString, description, thresholdValue, timeoutValue, (PerformanceSectionFlags[]) null ) );
@@ -199,27 +199,27 @@ public class TestPerformanceSection extends TestBaseClass
         assertTrue( candidate.getTimeout().isEmpty() );
 
         assertThrows( NullArgumentException.class, () -> candidate.setThreshold( null ) );
-        assertThrowsExactly( IllegalArgumentException.class, () -> candidate.setThreshold( new TimeValue( MILLISECOND, ZERO ) ) );
+        assertThrowsExactly( IllegalArgumentException.class, () -> candidate.setThreshold( new Time( MILLISECOND, ZERO ) ) );
 
         assertThrows( NullArgumentException.class, () -> candidate.setTimeout( null ) );
-        assertThrowsExactly( IllegalArgumentException.class, () -> candidate.setTimeout( new TimeValue( MILLISECOND, ZERO ) ) );
+        assertThrowsExactly( IllegalArgumentException.class, () -> candidate.setTimeout( new Time( MILLISECOND, ZERO ) ) );
 
-        final var threshold = new TimeValue( MILLISECOND, 10 );
+        final var threshold = new Time( MILLISECOND, 10 );
         candidate.setThreshold( threshold );
         assertTrue( candidate.getThreshold().isPresent() );
         assertTrue( candidate.getTimeout().isEmpty() );
         assertEquals( threshold, candidate.getThreshold().get() );
 
-        final var timeout = (TimeValue) threshold.multiply( 2 );
+        final var timeout = (Time) threshold.multiply( 2 );
         assertThrows( IllegalArgumentException.class, () -> candidate.setTimeout( threshold ) );
-        assertThrows( IllegalArgumentException.class, () -> candidate.setTimeout( (TimeValue) threshold.divide( 2 ) ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.setTimeout( (Time) threshold.divide( 2 ) ) );
         candidate.setTimeout( timeout );
         assertTrue( candidate.getTimeout().isPresent() );
         assertTrue( candidate.getThreshold().isPresent() );
         assertEquals( timeout, candidate.getTimeout().get() );
 
         assertThrows( IllegalArgumentException.class, () -> candidate.setThreshold( timeout ) );
-        assertThrows( IllegalArgumentException.class, () -> candidate.setThreshold( (TimeValue) timeout.multiply( 2 ) ) );
+        assertThrows( IllegalArgumentException.class, () -> candidate.setThreshold( (Time) timeout.multiply( 2 ) ) );
 
         candidate.switchOffThreshold();
         assertTrue( candidate.getThreshold().isEmpty() );
@@ -231,7 +231,7 @@ public class TestPerformanceSection extends TestBaseClass
 
     /**
      *  Tests for the method
-     *  {@link PerformanceSection#validateThresholdAndTimeout(TimeValue,TimeValue,TimeValue)}.
+     *  {@link PerformanceSection#validateThresholdAndTimeout(Time, Time, Time)}.
      *
      *  @throws Exception   Something went awfully wrong.
      */
@@ -240,16 +240,16 @@ public class TestPerformanceSection extends TestBaseClass
     {
         skipThreadTest();
 
-        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new TimeValue( MILLISECOND, ONE ), new TimeValue( MILLISECOND, TWO ), new TimeValue( MILLISECOND, 3 ) ) );
-        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new TimeValue( MILLISECOND, ZERO ), new TimeValue( MILLISECOND, ZERO ), null ) );
-        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new TimeValue( MILLISECOND, ZERO ), null, new TimeValue( MILLISECOND, ZERO ) ) );
-        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new TimeValue( MILLISECOND, 5 ), new TimeValue( MILLISECOND, 7 ), new TimeValue( MILLISECOND, 5 ) ) );
+        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new Time( MILLISECOND, ONE ), new Time( MILLISECOND, TWO ), new Time( MILLISECOND, 3 ) ) );
+        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new Time( MILLISECOND, ZERO ), new Time( MILLISECOND, ZERO ), null ) );
+        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new Time( MILLISECOND, ZERO ), null, new Time( MILLISECOND, ZERO ) ) );
+        assertThrows( IllegalArgumentException.class, () -> validateThresholdAndTimeout( new Time( MILLISECOND, 5 ), new Time( MILLISECOND, 7 ), new Time( MILLISECOND, 5 ) ) );
 
         assertNull( validateThresholdAndTimeout( null, null, null ) );
-        assertNull( validateThresholdAndTimeout( null, new TimeValue( MILLISECOND, 7 ), null ) );
-        assertNull( validateThresholdAndTimeout( null, null, new TimeValue( MILLISECOND, 7 ) ) );
-        assertEquals( new TimeValue( MILLISECOND, 7 ), validateThresholdAndTimeout( new TimeValue( MILLISECOND, 7 ), new TimeValue( MILLISECOND, 7 ), null ) );
-        assertEquals( new TimeValue( MILLISECOND, 7 ), validateThresholdAndTimeout( new TimeValue( MILLISECOND, 7 ), null, new TimeValue( MILLISECOND, 7 ) ) );
+        assertNull( validateThresholdAndTimeout( null, new Time( MILLISECOND, 7 ), null ) );
+        assertNull( validateThresholdAndTimeout( null, null, new Time( MILLISECOND, 7 ) ) );
+        assertEquals( new Time( MILLISECOND, 7 ), validateThresholdAndTimeout( new Time( MILLISECOND, 7 ), new Time( MILLISECOND, 7 ), null ) );
+        assertEquals( new Time( MILLISECOND, 7 ), validateThresholdAndTimeout( new Time( MILLISECOND, 7 ), null, new Time( MILLISECOND, 7 ) ) );
     }   //  testValidation()
 
     /**
@@ -264,12 +264,12 @@ public class TestPerformanceSection extends TestBaseClass
      *  @return The return value.
      *  @throws IllegalArgumentException A value is invalid.
      */
-    private static final TimeValue validateThresholdAndTimeout( final TimeValue value, final TimeValue threshold, final TimeValue timeout ) throws IllegalArgumentException
+    private static final Time validateThresholdAndTimeout( final Time value, final Time threshold, final Time timeout ) throws IllegalArgumentException
     {
-        final TimeValue retValue;
+        final Time retValue;
         try
         {
-            retValue = ((TimeValue) m_ValidateThresholdAndTimeoutMethod.invoke( null, value, threshold, timeout ) );
+            retValue = ((Time) m_ValidateThresholdAndTimeoutMethod.invoke( null, value, threshold, timeout ) );
         }
         catch( final InvocationTargetException e )
         {

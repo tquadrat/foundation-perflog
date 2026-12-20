@@ -36,8 +36,8 @@ import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.S
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STARTED;
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STOPPED;
 import static org.tquadrat.foundation.util.SystemUtils.repose;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
-import static org.tquadrat.foundation.value.Time.SECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.SECOND;
 
 import javax.management.InstanceNotFoundException;
 import javax.management.MBeanRegistrationException;
@@ -53,7 +53,7 @@ import org.tquadrat.foundation.lang.StringConverter;
 import org.tquadrat.foundation.perflog.internal.PerformanceTrackerImpl;
 import org.tquadrat.foundation.testutil.TestBaseClass;
 import org.tquadrat.foundation.util.stringconverter.StringStringConverter;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  Some tests for the interface
@@ -62,9 +62,9 @@ import org.tquadrat.foundation.value.TimeValue;
  *  {@link org.tquadrat.foundation.perflog.internal.PerformanceTrackerImpl}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPerformanceTracker.java 1211 2026-05-01 15:24:10Z tquadrat $
+ *  @version $Id: TestPerformanceTracker.java 1351 2026-12-19 08:34:55Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPerformanceTracker.java 1211 2026-05-01 15:24:10Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPerformanceTracker.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.TestPerformanceTracker" )
 public class TestPerformanceTracker extends TestBaseClass
 {
@@ -200,8 +200,8 @@ public class TestPerformanceTracker extends TestBaseClass
         final var nameString = "PerformanceSection";
         final var name = createPerformanceSectionName( nameString );
         final var description = "Description";
-        final var threshold = new TimeValue( MILLISECOND, 5 );
-        var timeout = new TimeValue( SECOND, 10 );
+        final var threshold = new Time( MILLISECOND, 5 );
+        var timeout = new Time( SECOND, 10 );
         final var section = new PerformanceSection( name, description, threshold, timeout, SEND_REPORT_FOR_ABORT );
 
         try( final var manager = createPerfLogManager() )
@@ -321,7 +321,7 @@ public class TestPerformanceTracker extends TestBaseClass
             assertFalse( candidate.isTimedOut() );
             assertDoesNotThrow( () -> candidate.reset( false ) );
 
-            timeout = new TimeValue( MILLISECOND, 10 );
+            timeout = new Time( MILLISECOND, 10 );
             section.setTimeout( timeout );
             assertDoesNotThrow( candidate::start );
             assertEquals( STATUS_STARTED, candidate.getStatus() );

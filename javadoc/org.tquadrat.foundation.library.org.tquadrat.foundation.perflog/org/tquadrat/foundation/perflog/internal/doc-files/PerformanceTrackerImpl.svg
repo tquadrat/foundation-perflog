@@ -175,7 +175,7 @@
                     <text x='5.000'
                           y='234.000'>+ getContext():java.util.Map&lt;java.lang.String,java.lang.String&gt;</text>
                     <text x='5.000'
-                          y='245.000'>+ getElapsedTime():java.util.Optional&lt;org.tquadrat.foundation.value.TimeValue&gt;</text>
+                          y='245.000'>+ getElapsedTime():java.util.Optional&lt;org.tquadrat.foundation.value.Time&gt;</text>
                     <text x='5.000'
                           y='256.000'>+ getPerformanceSection():org.tquadrat.foundation.perflog.PerformanceSection</text>
                     <text x='5.000'

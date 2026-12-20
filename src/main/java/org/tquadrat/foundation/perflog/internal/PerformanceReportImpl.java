@@ -37,7 +37,7 @@ import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.JSONField_Sec
 import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.JSONField_StartTime;
 import static org.tquadrat.foundation.perflog.remote.PerfLogRemote.JSONField_TimedOut;
 import static org.tquadrat.foundation.util.StringUtils.isNotEmptyOrBlank;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import java.util.Optional;
 
@@ -58,12 +58,12 @@ import org.tquadrat.foundation.perflog.PerformanceTracker;
  *  {@link org.tquadrat.foundation.perflog.PerfLogMBean PerfLogMBean}.</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceReportImpl.java 1216 2026-05-02 11:16:24Z tquadrat $
+ *  @version $Id: PerformanceReportImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceReportImpl.java 1216 2026-05-02 11:16:24Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceReportImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public final class PerformanceReportImpl implements PerformanceReport
 {

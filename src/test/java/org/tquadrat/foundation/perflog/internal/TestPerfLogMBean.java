@@ -35,7 +35,7 @@ import static org.tquadrat.foundation.perflog.PerfLogUtils.createPerformanceSect
 import static org.tquadrat.foundation.perflog.PerfLogUtils.getPerfLogMBeanObjectName;
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.IGNORED;
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.SEND_REPORT_FOR_ABORT;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import javax.management.InstanceAlreadyExistsException;
 import javax.management.InstanceNotFoundException;
@@ -53,7 +53,7 @@ import org.tquadrat.foundation.perflog.PerfLogMBean;
 import org.tquadrat.foundation.perflog.PerformanceSection;
 import org.tquadrat.foundation.perflog.PerformanceSectionName;
 import org.tquadrat.foundation.testutil.TestBaseClass;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  Some tests for the interface
@@ -62,9 +62,9 @@ import org.tquadrat.foundation.value.TimeValue;
  *  {@link PerfLogMBeanImpl}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPerfLogMBean.java 1211 2026-05-01 15:24:10Z tquadrat $
+ *  @version $Id: TestPerfLogMBean.java 1351 2026-12-19 08:34:55Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPerfLogMBean.java 1211 2026-05-01 15:24:10Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPerfLogMBean.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.internal.TestPerfLogMBean" )
 public class TestPerfLogMBean extends TestBaseClass
 {
@@ -118,7 +118,7 @@ public class TestPerfLogMBean extends TestBaseClass
 
         final var nameString = "PerformanceSection";
         final var name = createPerformanceSectionName( nameString );
-        final var section = new PerformanceSection( name, "Description", new TimeValue( MILLISECOND, 50 ), new TimeValue( MILLISECOND, 100 ), IGNORED, SEND_REPORT_FOR_ABORT );
+        final var section = new PerformanceSection( name, "Description", new Time( MILLISECOND, 50 ), new Time( MILLISECOND, 100 ), IGNORED, SEND_REPORT_FOR_ABORT );
 
         final var candidate = new PerfLogMBeanImpl();
         assertNotNull( candidate );

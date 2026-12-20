@@ -29,7 +29,7 @@ import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSect
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.SEND_REPORT_FOR_ABORT;
 import static org.tquadrat.foundation.perflog.PerformanceSection.PerformanceSectionFlags.SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD;
 import static org.tquadrat.foundation.util.StringUtils.mapFromEmpty;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import java.util.EnumSet;
 import java.util.Optional;
@@ -41,18 +41,18 @@ import org.apiguardian.api.API;
 import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.lang.AutoLock;
 import org.tquadrat.foundation.lang.AutoLock.ExecutionFailedException;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  <p>{@summary This class describes a &quot;Performance Section&quot;.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $
+ *  @version $Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = STABLE, since = "0.25.0" )
 public final class PerformanceSection
 {
@@ -64,12 +64,12 @@ public final class PerformanceSection
      *  section.}</p>
      *
      *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: PerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $
+     *  @version $Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
      *  @since 0.25.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1303 2026-11-24 01:38:28Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
     @API( status = STABLE, since = "0.25.0" )
     public static enum PerformanceSectionFlags
     {
@@ -88,7 +88,7 @@ public final class PerformanceSection
          *  <p>{@summary Indicates that reports should be sent only when the
          *  threshold was exceeded.}</p>
          */
-        SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD
+        @SuppressWarnings( "FieldNamingConvention" ) SEND_REPORT_ONLY_FOR_EXCEEDED_THRESHOLD
     }
     //  enum PerformanceSectionFlags
 
@@ -115,6 +115,7 @@ public final class PerformanceSection
      *  The flag that controls whether reports for this performance section are
      *  sent only when the threshold was exceeded.
      */
+    @SuppressWarnings( "FieldNamingConvention" )
     private boolean m_SendReportOnlyForExceededThreshold;
 
     /**
@@ -131,13 +132,15 @@ public final class PerformanceSection
      *  <p>{@summary The threshold time.} A value of {@null} means that
      *  there is no threshold for this performance section.</p>
      */
-    private TimeValue m_Threshold = null;
+    @SuppressWarnings( "UnusedAssignment" )
+    private Time m_Threshold = null;
 
     /**
      *  <p>{@summary The timeout time.} A value of {@null} means that
      *  there is no timeout for this performance section.</p>
      */
-    private TimeValue m_Timeout = null;
+    @SuppressWarnings( "UnusedAssignment" )
+    private Time m_Timeout = null;
 
     /**
      *  The guard for write operations.
@@ -172,8 +175,8 @@ public final class PerformanceSection
         this(
             createPerformanceSectionName( name ),
             description,
-            isNull( threshold ) ? null : new TimeValue( MILLISECOND, requireValidArgument( threshold, "threshold", t -> t > 0L ) ),
-            isNull( timeout ) ? null : new TimeValue( MILLISECOND, requireValidArgument( timeout, "timeout", t -> t > 0L ) ),
+            isNull( threshold ) ? null : new Time( MILLISECOND, requireValidArgument( threshold, "threshold", t -> t > 0L ) ),
+            isNull( timeout ) ? null : new Time( MILLISECOND, requireValidArgument( timeout, "timeout", t -> t > 0L ) ),
             flags
         );
     }   //  PerformanceSection()
@@ -198,7 +201,7 @@ public final class PerformanceSection
      *  @param  flags   Provides the configuration for this performance
      *      section.
      */
-    public PerformanceSection( final PerformanceSectionName name, final String description, final TimeValue threshold, final TimeValue timeout, final PerformanceSectionFlags... flags )
+    public PerformanceSection( final PerformanceSectionName name, final String description, final Time threshold, final Time timeout, final PerformanceSectionFlags... flags )
     {
         m_Description = mapFromEmpty( description, "?" );
         final Set<PerformanceSectionFlags> flagsSet = EnumSet.noneOf( PerformanceSectionFlags.class );
@@ -257,7 +260,7 @@ public final class PerformanceSection
      *      {@link OptionalLong}
      *      that holds the threshold in milliseconds.
      */
-    public final Optional<TimeValue> getThreshold()
+    public final Optional<Time> getThreshold()
     {
         final var retValue = m_ReadGuard.execute( () -> m_Threshold );
 
@@ -272,7 +275,7 @@ public final class PerformanceSection
      *      {@link OptionalLong}
      *      that holds the timeout in milliseconds.
      */
-    public final Optional<TimeValue> getTimeout()
+    public final Optional<Time> getTimeout()
     {
         final var retValue = m_ReadGuard.execute( () -> m_Timeout );
 
@@ -316,6 +319,7 @@ public final class PerformanceSection
      *  @return {@true} if a report should be sent only when the threshold
      *      was exceeded, {@false} if a report should be sent always.
      */
+    @SuppressWarnings( "NewMethodNamingConvention" )
     public final boolean isSendingReportOnlyForExceededThreshold() { return m_ReadGuard.evaluate( () -> m_SendReportOnlyForExceededThreshold ); }
 
     /**
@@ -348,6 +352,7 @@ public final class PerformanceSection
      *      threshold was exceeded, {@false} if reports should be sent
      *      always.
      */
+    @SuppressWarnings( "NewMethodNamingConvention" )
     public final void setSendReportOnlyForExceededThresholdFlag( final boolean flag )
     {
         m_WriteGuard.perform( () -> m_SendReportOnlyForExceededThreshold = flag );
@@ -358,7 +363,7 @@ public final class PerformanceSection
      *
      *  @param  value   The new threshold value; must be greater than 0.
      */
-    public final void setThreshold( final TimeValue value )
+    public final void setThreshold( final Time value )
     {
         try
         {
@@ -377,7 +382,7 @@ public final class PerformanceSection
      *
      *  @param  value   The new timeout value; must be greater than 0.
      */
-    public final void setTimeout( final TimeValue value )
+    public final void setTimeout( final Time value )
     {
         try
         {
@@ -452,7 +457,7 @@ public final class PerformanceSection
      *  @return The given value.
      *  @throws IllegalArgumentException The value is invalid.
      */
-    private final TimeValue validateThreshold( final TimeValue value ) throws IllegalArgumentException
+    private final Time validateThreshold( final Time value ) throws IllegalArgumentException
     {
         final var retValue = validateThresholdAndTimeout( requireNonNullArgument( value, "threshold" ), value, m_Timeout );
 
@@ -473,7 +478,7 @@ public final class PerformanceSection
      *  @throws IllegalArgumentException A value is invalid.
      */
     @SuppressWarnings( "OverlyComplexMethod" )
-    private static final TimeValue validateThresholdAndTimeout( final TimeValue retValue, final TimeValue threshold, final TimeValue timeout ) throws IllegalArgumentException
+    private static final Time validateThresholdAndTimeout( final Time retValue, final Time threshold, final Time timeout ) throws IllegalArgumentException
     {
         if( nonNull( retValue ) && !retValue.equals( threshold ) && !retValue.equals( timeout ) ) throw new IllegalArgumentException( "return value is neither threshold nor timeout" );
         if( nonNull( threshold ) && threshold.value().longValue() < 1L ) throw new IllegalArgumentException( "threshold value '%s' is invalid".formatted( threshold ) );
@@ -495,7 +500,7 @@ public final class PerformanceSection
      *  @return The given value.
      *  @throws IllegalArgumentException The value is invalid.
      */
-    private final TimeValue validateTimeout( final TimeValue value ) throws IllegalArgumentException
+    private final Time validateTimeout( final Time value ) throws IllegalArgumentException
     {
         final var retValue = validateThresholdAndTimeout( requireNonNullArgument( value, "timeout" ), m_Threshold, value );
 

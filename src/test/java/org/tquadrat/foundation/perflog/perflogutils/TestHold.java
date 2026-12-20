@@ -33,7 +33,7 @@ import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.S
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STARTED;
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STOPPED;
 import static org.tquadrat.foundation.util.SystemUtils.repose;
-import static org.tquadrat.foundation.value.Time.MILLISECOND;
+import static org.tquadrat.foundation.value.Time.Unit.MILLISECOND;
 
 import java.time.Duration;
 import java.util.Optional;
@@ -50,7 +50,7 @@ import org.tquadrat.foundation.perflog.PerformanceSectionName;
 import org.tquadrat.foundation.perflog.PerformanceTracker;
 import org.tquadrat.foundation.perflog.internal.PerfLogManagerImpl;
 import org.tquadrat.foundation.testutil.TestBaseClass;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  <p>{@summary Some tests for the method
@@ -58,10 +58,10 @@ import org.tquadrat.foundation.value.TimeValue;
  *  and overloaded methods.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestHold.java 1246 2026-05-16 14:07:00Z tquadrat $
+ *  @version $Id: TestHold.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  */
-@ClassVersion( sourceVersion = "$Id: TestHold.java 1246 2026-05-16 14:07:00Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestHold.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.perflogutils.TestHold" )
 public class TestHold extends TestBaseClass
 {
@@ -126,7 +126,7 @@ public class TestHold extends TestBaseClass
          * We need a section with a timeout.
          */
         final var name = createPerformanceSectionName( "PS1" );
-        final var timeoutValue = new TimeValue( MILLISECOND, 30 );
+        final var timeoutValue = new Time( MILLISECOND, 30 );
         final var section = new PerformanceSection( name, "description", null, timeoutValue );
         createPerfLogManager().loadPerformanceSectionDefinitions( section );
 
@@ -140,7 +140,7 @@ public class TestHold extends TestBaseClass
         final var holder2 = assertDoesNotThrow( () -> hold( name ) );
         assertEquals( STATUS_READY, holder2.getStatus() );
         repose( Duration.ofMillis( 30 ) );
-        assertDoesNotThrow( () -> holder2.start() );
+        assertDoesNotThrow( holder2::start );
         assertEquals( STATUS_STARTED, holder2.getStatus() );
         repose( timeoutValue.asDuration() );
         repose( timeoutValue.asDuration() );

@@ -27,7 +27,7 @@ import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.S
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_READY;
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STARTED;
 import static org.tquadrat.foundation.perflog.PerformanceTracker.TrackerStatus.STATUS_STOPPED;
-import static org.tquadrat.foundation.value.Time.NANOSECOND;
+import static org.tquadrat.foundation.value.Time.Unit.NANOSECOND;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -41,19 +41,19 @@ import org.tquadrat.foundation.annotation.ClassVersion;
 import org.tquadrat.foundation.perflog.PerfLogManager;
 import org.tquadrat.foundation.perflog.PerformanceSection;
 import org.tquadrat.foundation.perflog.PerformanceTracker;
-import org.tquadrat.foundation.value.TimeValue;
+import org.tquadrat.foundation.value.Time;
 
 /**
  *  <p>{@summary The implementation for the interface
  *  {@link PerformanceTracker}}.</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceTrackerImpl.java 1258 2026-06-04 18:33:06Z tquadrat $
+ *  @version $Id: PerformanceTrackerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceTrackerImpl.java 1258 2026-06-04 18:33:06Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceTrackerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
 @API( status = STABLE, since = "0.25.0" )
 @SuppressWarnings( "ClassWithTooManyFields" )
 public final class PerformanceTrackerImpl implements PerformanceTracker
@@ -234,10 +234,10 @@ public final class PerformanceTrackerImpl implements PerformanceTracker
      *      holding the elapsed time.
      */
     @SuppressWarnings( "PublicMethodNotExposedInInterface" )
-    public final Optional<TimeValue> getElapsedTime()
+    public final Optional<Time> getElapsedTime()
     {
-        final Optional<TimeValue> retValue = m_Started && m_Stopped
-            ? Optional.of( new TimeValue( NANOSECOND, BigDecimal.valueOf( m_EndTime - m_StartTime ) ) )
+        final Optional<Time> retValue = m_Started && m_Stopped
+            ? Optional.of( new Time( NANOSECOND, BigDecimal.valueOf( m_EndTime - m_StartTime ) ) )
             : Optional.empty();
 
         //---* Done *----------------------------------------------------------
