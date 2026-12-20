@@ -12,4 +12,4 @@ The Foundation Performance Logging and Monitoring Extension
     </dependency>
     ```
 ---  
-Last updated: 2026-12-20T14:41:04.41531914+01:00[Europe/Berlin]
+Last updated: 2026-12-20T14:56:22.833404187+01:00[Europe/Berlin]
