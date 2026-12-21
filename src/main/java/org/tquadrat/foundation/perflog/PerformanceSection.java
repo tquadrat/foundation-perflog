@@ -47,12 +47,12 @@ import org.tquadrat.foundation.value.Time;
  *  <p>{@summary This class describes a &quot;Performance Section&quot;.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: PerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = STABLE, since = "0.25.0" )
 public final class PerformanceSection
 {
@@ -64,12 +64,12 @@ public final class PerformanceSection
      *  section.}</p>
      *
      *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
-     *  @version $Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
+     *  @version $Id: PerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $
      *  @since 0.25.0
      *
      *  @UMLGraph.link
      */
-    @ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+    @ClassVersion( sourceVersion = "$Id: PerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $" )
     @API( status = STABLE, since = "0.25.0" )
     public static enum PerformanceSectionFlags
     {

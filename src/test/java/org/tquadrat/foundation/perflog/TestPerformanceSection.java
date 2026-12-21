@@ -56,9 +56,9 @@ import org.tquadrat.foundation.value.Time;
  *  {@link PerformanceSection}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: TestPerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPerformanceSection.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPerformanceSection.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.TestPerformanceSection" )
 public class TestPerformanceSection extends TestBaseClass
 {

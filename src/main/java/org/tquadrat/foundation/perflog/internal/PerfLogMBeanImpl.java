@@ -101,12 +101,12 @@ import org.tquadrat.foundation.perflog.PerformanceSectionName;
  *  {@link PerfLogMBean}.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerfLogMBeanImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: PerfLogMBeanImpl.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerfLogMBeanImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerfLogMBeanImpl.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public class PerfLogMBeanImpl extends StandardMBean implements PerfLogMBean
 {

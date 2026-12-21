@@ -48,12 +48,12 @@ import org.tquadrat.foundation.value.Time;
  *  {@link PerformanceTracker}}.</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceTrackerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: PerformanceTrackerImpl.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceTrackerImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceTrackerImpl.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = STABLE, since = "0.25.0" )
 @SuppressWarnings( "ClassWithTooManyFields" )
 public final class PerformanceTrackerImpl implements PerformanceTracker

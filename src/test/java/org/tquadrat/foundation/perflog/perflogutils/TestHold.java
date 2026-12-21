@@ -58,10 +58,10 @@ import org.tquadrat.foundation.value.Time;
  *  and overloaded methods.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestHold.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: TestHold.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.25.0
  */
-@ClassVersion( sourceVersion = "$Id: TestHold.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestHold.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.perflogutils.TestHold" )
 public class TestHold extends TestBaseClass
 {

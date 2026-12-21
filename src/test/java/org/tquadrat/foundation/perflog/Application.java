@@ -53,9 +53,9 @@ import org.tquadrat.foundation.value.Time;
  *  Monitoring.}</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: Application.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: Application.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: Application.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: Application.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @PlaygroundClass
 public final class Application
 {

@@ -62,9 +62,9 @@ import org.tquadrat.foundation.value.Time;
  *  {@link PerfLogMBeanImpl}.
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: TestPerfLogMBean.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: TestPerfLogMBean.java 1354 2026-12-20 16:10:30Z tquadrat $
  */
-@ClassVersion( sourceVersion = "$Id: TestPerfLogMBean.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: TestPerfLogMBean.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @DisplayName( "org.tquadrat.foundation.perflog.internal.TestPerfLogMBean" )
 public class TestPerfLogMBean extends TestBaseClass
 {

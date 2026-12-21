@@ -58,12 +58,12 @@ import org.tquadrat.foundation.perflog.PerformanceTracker;
  *  {@link org.tquadrat.foundation.perflog.PerfLogMBean PerfLogMBean}.</p>
  *
  *  @extauthor Thomas Thrien - thomas.thrien@tquadrat.org
- *  @version $Id: PerformanceReportImpl.java 1351 2026-12-19 08:34:55Z tquadrat $
+ *  @version $Id: PerformanceReportImpl.java 1354 2026-12-20 16:10:30Z tquadrat $
  *  @since 0.25.0
  *
  *  @UMLGraph.link
  */
-@ClassVersion( sourceVersion = "$Id: PerformanceReportImpl.java 1351 2026-12-19 08:34:55Z tquadrat $" )
+@ClassVersion( sourceVersion = "$Id: PerformanceReportImpl.java 1354 2026-12-20 16:10:30Z tquadrat $" )
 @API( status = INTERNAL, since = "0.25.0" )
 public final class PerformanceReportImpl implements PerformanceReport
 {
